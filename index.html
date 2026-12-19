@@ -110,13 +110,13 @@ $("go").onclick=start;
 function start(){
 const ns=Array.from({length:S.n},(_,i)=>nameOf(i));
 if(new Set(ns).size!==ns.length){$("err").textContent="كاين جوج بنفس السمية، بدل شي وحدة";return}
-newRound();
+S.hist=[];newRound();
 }
 function newRound(){
 let pool=WORDS.filter(w=>!S.used.includes(w));if(!pool.length){S.used=[];pool=WORDS.slice()}
 S.word=pool[Math.floor(Math.random()*pool.length)];S.used.push(S.word);
-const ids=[...Array(S.n).keys()];for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
-S.imps=ids.slice(0,S.k);S.idx=0;S.starter=Math.floor(Math.random()*S.n);S.screen="pass";render();
+const h=S.hist||[],ban=h.length>=2?h[0].filter(x=>h[1].includes(x)):[];const ids=[...Array(S.n).keys()].filter(x=>!ban.includes(x));for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+S.imps=ids.slice(0,S.k);S.hist=[...h.slice(-1),S.imps];S.idx=0;S.starter=Math.floor(Math.random()*S.n);S.screen="pass";render();
 }
 function pass(){
 const i=S.idx,imp=S.imps.includes(i);
