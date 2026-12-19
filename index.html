@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إمبوسطر بالدارجة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#15110e;--panel:#221a15;--line:#3a2d24;--ink:#f6ecdf;--mute:#b9a796;--gold:#f2b134;--red:#d23a2f;--green:#2f9e6a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Cairo,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,.big{font-family:Lalezar,Cairo,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 18px;color:var(--ink);background:var(--panel)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{background:var(--gold);color:#1a1209;font-weight:800;font-size:19px;width:100%}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.ghost{background:transparent;border:2px solid var(--line);color:var(--mute)}
+.danger{background:var(--red);color:#fff;font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px;min-height:100%;display:flex;flex-direction:column;gap:18px}
+.hero{background:var(--red);margin:-20px -16px 0;padding:28px 20px 22px;position:relative;overflow:hidden}
+.hero h1{font-size:52px;color:#fff}
+.hero p{margin:6px 0 0;color:#ffe2d9}
+.hero svg{position:absolute;inset-inline-start:-10px;bottom:-14px;width:140px;opacity:.9}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);border-radius:16px;padding:12px 14px}
+.row b{font-weight:800}
+.row small{display:block;color:var(--mute);font-size:14px}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:48px;padding:0;font-size:26px;background:var(--line)}
+.step output{width:36px;text-align:center;font-size:24px;font-weight:800;color:var(--gold)}
+.names{display:grid;gap:8px}
+.names input{width:100%;font:inherit;font-size:16px;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:12px 14px}
+.lbl{color:var(--mute);font-size:15px;margin:0}
+.err{color:#ff8a7f;font-size:15px;margin:0;min-height:1.5em}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:15px}
+.top button{min-height:40px;padding:6px 14px;font-size:15px}
+.who{text-align:center}
+.who p{margin:0;color:var(--mute)}
+.who h2{font-size:46px;color:var(--gold);margin-top:4px;overflow-wrap:anywhere}
+.card{position:relative;height:min(52vh,380px);border-radius:24px;overflow:hidden;background:var(--panel);border:2px solid var(--line);user-select:none;-webkit-user-select:none}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center}
+.face .big{font-size:58px;overflow-wrap:anywhere}
+.face p{margin:0;color:var(--mute)}
+.face.imp{background:var(--red)}
+.face.imp p{color:#ffe2d9}
+.cover{position:absolute;inset:0;background:var(--gold) repeating-linear-gradient(45deg,transparent 0 18px,rgba(0,0,0,.06) 18px 36px);color:#1a1209;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;touch-action:none;cursor:grab;border-radius:22px}
+.cover.back{transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.cover .big{font-size:40px}
+.cover svg{width:54px;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.cover small{font-weight:600;opacity:.75}
+.prog{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.prog i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.prog i.on{background:var(--gold)}
+.talk{text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;padding-top:20px}
+.talk .big{font-size:44px}
+.talk p{margin:0;color:var(--mute)}
+.starter{background:var(--panel);border-radius:20px;padding:18px 24px;width:100%}
+.starter b{display:block;font-family:Lalezar,Cairo;font-weight:400;font-size:40px;color:var(--gold);overflow-wrap:anywhere}
+.rules{background:var(--panel);border-radius:16px;padding:14px 18px;text-align:start;width:100%;color:var(--mute);font-size:15px}
+.rules ol{margin:0;padding-inline-start:20px}
+.reveal{text-align:center;display:flex;flex-direction:column;gap:14px}
+.reveal .imps{background:var(--red);border-radius:22px;padding:22px 16px;color:#fff}
+.reveal .imps p{margin:0;color:#ffe2d9}
+.reveal .imps .big{font-size:44px;overflow-wrap:anywhere}
+.reveal .word{background:var(--panel);border-radius:22px;padding:18px 16px}
+.reveal .word p{margin:0;color:var(--mute)}
+.reveal .word .big{font-size:40px;color:var(--gold)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
+.modal[hidden]{display:none}
+.box{background:var(--panel);border-radius:20px;padding:22px;max-width:380px;width:100%;display:flex;flex-direction:column;gap:12px;text-align:center}
+.box h3{margin:0;font-size:22px}
+.box p{margin:0;color:var(--mute)}
+.box .two{display:flex;gap:10px}
+.box .two button{flex:1}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div class="modal" id="modal" hidden><div class="box"><h3 id="mT"></h3><p id="mP"></p><div class="two"><button class="ghost" id="mNo">لا</button><button class="danger" id="mYes">اه</button></div></div></div>
+<script>
+{
+const WORDS=["أتاي","خبز","طاجين","كسكسو","حريرة","بغرير","مسمن","حرشة","سفنج","شباكية","بيصارة","زيتون","ليمون","بطاطا","ماطيشة","بصلة","خيزو","دلاحة","بطيخ","موز","تفاح","عنب","بردقان","فراولة","حليب","قهوة","سكر","ملحة","زيت","عسل","بيض","فرماج","شكلاط","ياغورط","كاسكروط","بيتزا","حوت","دجاج","كفتة","نعناع","ما","جبن","كيكة","فريت","سلاطة","حمام","سوق","مدرسة","سبيطار","بحر","جبل","ستاد","حانوت","فرماسيان","كوزينة","سطح","بيت النعاس","جردة","صحرا","مطار","لاكار","قهوة ديال الحومة","سينما","بلاج","فيرمة","مسبح","طريق","طوموبيل","طاكسي","طوبيس","تران","طيارة","بشكليط","موطور","بابور","كاميو","تراكتور","باب","شرجم","طابلة","كرسي","فريج","تلفزة","تيليفون","مفتاح","ساعة","مراية","صابون","فوطة","مشط","سباط","جاكيط","سروال","تقاشر","طاقية","جلابة","بلغة","قفطان","ساك","كتاب","ستيلو","كاغط","لابطوب","شارجور","تيليكوموند","مخدة","كاشة","لامبة","مقص","طنجرة","براد","كاس","مغرفة","موس","مكنسة","سطل","سجادة","زربية","بالون","نظاضر","خاتم","مظل","كاميرا","ريحة","دراهم","شمعة","مش","كلب","حمار","عود","بقرة","حولي","فروج","دجاجة","فار","سبع","فيل","جمل","معزة","قنية","نحلة","دبانة","ناموسة","فكرون","حنش","قرد","بومة","حمامة","زرافة","نمر","فرطيطو","شمس","قمر","نجمة","شتا","ريح","ثلج","نار","سحاب","شجرة","وردة","حجرة","رملة","واد","طبيب","معلم","بوليسي","فران","خضار","حلاق","جزار","نجار","بقال","شيفور","بومبيي","خياط","طباخ","فلاح","لعاب ديال الكورة","عرس","كورة","حفلة","نعاس","فطور","عيد ميلاد","سفر","سبور","موسيقى","رقص","دوش","قراية","امتحان","عطلة","كادو"];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5 11l7-7 7 7"/></svg>';
+const mask='<svg viewBox="0 0 120 80"><path d="M10 20c20-12 80-12 100 0 0 28-14 50-50 50S10 48 10 20z" fill="#1a1209"/><ellipse cx="40" cy="34" rx="13" ry="7" fill="#f2b134"/><ellipse cx="80" cy="34" rx="13" ry="7" fill="#f2b134"/></svg>';
+let S={screen:"home",n:5,k:1,names:[],word:"",imps:[],idx:0,starter:0,used:[]};
+function load(){try{const v=JSON.parse(localStorage.getItem("imp-setup")||"null");if(v){S.n=v.n||5;S.k=v.k||1;S.names=v.names||[]}}catch(e){}}
+function save(){try{localStorage.setItem("imp-setup",JSON.stringify({n:S.n,k:S.k,names:S.names}))}catch(e){}}
+const app=$("app");
+const nameOf=i=>(S.names[i]||"").trim()||("لاعب "+(i+1));
+function ask(t,p,yes){$("mT").textContent=t;$("mP").textContent=p;$("modal").hidden=false;$("mYes").onclick=()=>{$("modal").hidden=true;yes()};$("mNo").onclick=()=>{$("modal").hidden=true}}
+function home(){
+app.innerHTML=`<section class="hero">${mask}<h1>إمبوسطر</h1><p>تيليفون واحد، كلمة وحدة، وشي واحد ما عارف والو.</p></section>
+<div class="row"><div><b>شحال من واحد غايلعب</b><small>من 3 حتى 20</small></div><div class="step"><button id="nM" aria-label="نقص">−</button><output id="nV">${S.n}</output><button id="nP" aria-label="زيد">+</button></div></div>
+<div class="row"><div><b>شحال من إمبوسطر</b><small>خاصهم يكونو قل من النص</small></div><div class="step"><button id="kM" aria-label="نقص">−</button><output id="kV">${S.k}</output><button id="kP" aria-label="زيد">+</button></div></div>
+<p class="lbl">السميات</p><div class="names" id="names">${Array.from({length:S.n},(_,i)=>`<input id="nm${i}" maxlength="16" placeholder="لاعب ${i+1}" value="${esc(S.names[i]||"")}">`).join("")}</div>
+<p class="err" id="err"></p><button class="btn" id="go">بدا</button>`;
+const maxK=()=>Math.max(1,Math.floor((S.n-1)/2));
+$("nM").onclick=()=>{if(S.n>3){S.n--;S.k=Math.min(S.k,maxK());save();home()}};
+$("nP").onclick=()=>{if(S.n<20){S.n++;save();home();$("nm"+(S.n-1))?.focus()}};
+$("kM").onclick=()=>{if(S.k>1){S.k--;save();home()}};
+$("kP").onclick=()=>{if(S.k<maxK()){S.k++;save();home()}else $("err").textContent="بزاف ديال الإمبوسطرات على هاد العدد ديال اللاعبين"};
+$("names").addEventListener("input",e=>{const i=+e.target.id.slice(2);S.names[i]=e.target.value;save()});
+$("go").onclick=start;
+}
+function start(){
+const ns=Array.from({length:S.n},(_,i)=>nameOf(i));
+if(new Set(ns).size!==ns.length){$("err").textContent="كاين جوج بنفس السمية، بدل شي وحدة";return}
+newRound();
+}
+function newRound(){
+let pool=WORDS.filter(w=>!S.used.includes(w));if(!pool.length){S.used=[];pool=WORDS.slice()}
+S.word=pool[Math.floor(Math.random()*pool.length)];S.used.push(S.word);
+const ids=[...Array(S.n).keys()];for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+S.imps=ids.slice(0,S.k);S.idx=0;S.starter=Math.floor(Math.random()*S.n);S.screen="pass";render();
+}
+function pass(){
+const i=S.idx,imp=S.imps.includes(i);
+app.innerHTML=`<div class="top"><span>${i+1} / ${S.n}</span><button class="ghost" id="quit">خرج</button></div>
+<div class="who"><p>عطي التيليفون لـ</p><h2>${esc(nameOf(i))}</h2></div>
+<div class="card" id="card">
+${imp?`<div class="face imp"><p>نتا هو</p><div class="big">الإمبوسطر</div><p>ما عندكش الكلمة. سمع مزيان وحاول تفهم وما تبانش.</p></div>`:`<div class="face"><p>الكلمة ديالك</p><div class="big" style="color:var(--gold)">${esc(S.word)}</div><p>${S.k>1?"كاينين "+S.k+" إمبوسطرات بيناتكم":"كاين إمبوسطر واحد بيناتكم"}</p></div>`}
+<div class="cover" id="cover">${arrow}<div class="big">سحب للفوق</div><small>بلا ما يشوف حتى واحد</small></div>
+</div>
+<div class="prog">${Array.from({length:S.n},(_,j)=>`<i class="${j<i?"on":""}"></i>`).join("")}</div>
+<button class="btn" id="ok" disabled>شفتها</button>`;
+const cv=$("cover"),card=$("card");let y0=null,seen=false;
+cv.addEventListener("pointerdown",e=>{y0=e.clientY;cv.classList.remove("back");cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(y0===null)return;const d=Math.min(0,e.clientY-y0);cv.style.transform=`translateY(${d}px)`;if(-d>card.clientHeight*.35&&!seen){seen=true;$("ok").disabled=false}});
+const up=()=>{if(y0===null)return;y0=null;cv.classList.add("back");cv.style.transform="translateY(0)"};
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+$("ok").onclick=()=>{if(S.idx<S.n-1){S.idx++;pass()}else{S.screen="talk";render()}};
+$("quit").onclick=()=>ask("تخرج من الكيم؟","الجولة غاتضيع.",()=>{S.screen="home";render()});
+}
+function talk(){
+app.innerHTML=`<div class="talk"><div class="big">كلشي شاف الكارط ديالو</div><p>دابا تهضرو وكل واحد يقول شي حاجة على الكلمة.</p>
+<div class="starter"><p>اللي غايبدا</p><b>${esc(nameOf(S.starter))}</b></div>
+<div class="rules"><ol><li>كل واحد يقول كلمة وحدة أو جملة قصيرة كتوصف الكلمة.</li><li>ما تقولش الكلمة نيشان، والإمبوسطر يحاول يتخبى.</li><li>من بعد تصوتو على اللي كتشكو فيه.</li></ol></div>
+<button class="btn" id="end">سالات الكيم</button><button class="ghost" id="quit" style="width:100%">رجع للهوم</button></div>`;
+$("end").onclick=()=>ask("سالات الكيم؟","غايبانو شكون كانو الإمبوسطرات.",()=>{S.screen="reveal";render()});
+$("quit").onclick=()=>ask("ترجع للهوم؟","الجولة غاتضيع.",()=>{S.screen="home";render()});
+}
+function reveal(){
+const names=S.imps.map(nameOf);
+app.innerHTML=`<div class="reveal" style="padding-top:20px">
+<div class="imps"><p>${names.length>1?"الإمبوسطرات كانو":"الإمبوسطر كان"}</p><div class="big">${names.map(esc).join(" و ")}</div></div>
+<div class="word"><p>الكلمة كانت</p><div class="big">${esc(S.word)}</div></div>
+<button class="btn" id="again">جولة جديدة</button><button class="ghost" id="home" style="width:100%">رجع للهوم</button></div>`;
+$("again").onclick=newRound;$("home").onclick=()=>{S.screen="home";render()};
+}
+function render(){({home,pass,talk,reveal}[S.screen]||home)();window.scrollTo(0,0)}
+load();render();
+}
+</script>
+</body>
+</html>
